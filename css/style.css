@@ -210,6 +210,7 @@ h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 600; line-height
 .hero .eyebrow { color: var(--color-gold-light); }
 .hero-title { font-size: clamp(2.4rem, 6vw, 4.4rem); margin-bottom: 22px; }
 .hero-title .gradient-text { background: linear-gradient(135deg, #f5e8c8 0%, var(--color-gold) 55%, #e79b3e 100%); -webkit-background-clip: text; background-clip: text; }
+.hero-slogan { font-family: var(--font-heading); font-style: italic; font-weight: 600; font-size: clamp(1.15rem, 2.6vw, 1.5rem); color: var(--color-gold); letter-spacing: 0.02em; margin-bottom: 18px; }
 .hero-typewriter { font-family: var(--font-heading); font-style: italic; font-size: clamp(1.2rem, 2.4vw, 1.6rem); color: var(--color-gold-light); margin-bottom: 20px; min-height: 1.6em; }
 .typewriter-word { color: #fff; font-weight: 600; }
 .typewriter-cursor { color: var(--color-gold); animation: blink 0.9s step-end infinite; }
@@ -270,8 +271,10 @@ h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 600; line-height
 
 /* ============ VIDEO ============ */
 .video-section { padding: 100px 0 120px; background: var(--color-bg-alt); }
-.video-embed { position: relative; width: 100%; max-width: 920px; margin: 0 auto; aspect-ratio: 16/9; border-radius: 18px; overflow: hidden; box-shadow: var(--shadow-lg); }
-.video-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; max-width: 1000px; margin: 0 auto; }
+.video-caption { display: block; text-align: center; font-family: var(--font-heading); font-size: 1rem; font-weight: 600; color: var(--color-primary); margin-bottom: 14px; }
+.video-embed { position: relative; width: 100%; aspect-ratio: 16/9; border-radius: 18px; overflow: hidden; box-shadow: var(--shadow-lg); }
+.video-embed iframe, .video-embed video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; background: #000; }
 
 /* ============ PRODUCTOS / SERVICES ============ */
 .services { padding: 120px 0; background: var(--color-bg); }
@@ -385,6 +388,7 @@ h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 600; line-height
 @media (max-width: 1024px) {
   .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 50px; }
   .about-media { max-width: 440px; margin: 0 auto; }
+  .video-grid { grid-template-columns: 1fr; gap: 50px; max-width: 560px; }
   .features-grid { grid-template-columns: repeat(2, 1fr); }
   .service-category, .service-category--reverse { grid-template-columns: 1fr; }
   .service-category--reverse .service-cat-media, .service-category--reverse .service-cat-content { order: initial; }
